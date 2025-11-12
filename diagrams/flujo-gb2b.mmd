@@ -1,0 +1,24 @@
+%% Flujo — Compra y asignación de bolsas corporativas
+flowchart TD
+  A["Administrador B2B (interno)"] --> L["Login en Portal Gestor B2B"]
+  L --> S["Selecciona Cliente (RUT/Cuenta)"]
+  S --> P["Elige Producto/Bolsa (voz/datos/SMS)"]
+  P --> R["Reglas y elegibilidad (vigencias/condiciones)"]
+  R -->|OK| O["Orden de compra y provisión"]
+  R -->|No elegible| N["Rechazo con motivo"]
+
+  O --> OSB["OSB / Orquestación"]
+  OSB --> CRM["Siebel: actualización de producto"]
+  OSB --> BSCS["BSCS: provisioning/billing"]
+  OSB --> PCRF["PCRF: políticas/consumo"]
+  OSB --> MED["Mediación: eventos/consumos"]
+
+  BSCS --> T["Trazabilidad/Reporte"]
+  PCRF --> T
+  MED --> T
+
+  T --> ASG["Asignación por línea (pool → MSISDN)"]
+  ASG --> FIN["Fin: Bolsa activa y visible"]
+
+  classDef sys fill:#f9f9f9,stroke:#ccc,color:#333;
+  class OSB,CRM,BSCS,PCRF,MED sys;

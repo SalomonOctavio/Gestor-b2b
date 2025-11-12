@@ -1,0 +1,36 @@
+%% Arquitectura — Gestor B2B (TELCO)
+graph TD
+  subgraph "Clientes Empresa"
+    ADMIN["Administrador de Cuenta (interno)"]
+  end
+
+  subgraph "Portal / Gestor B2B"
+    UI["Portal Gestor B2B (perfiles y workflows)"]
+    WF["Reglas & Workflows"]
+  end
+
+  subgraph "Integración"
+    OSB["OSB / SOA"]
+  end
+
+  subgraph "Sistemas Core"
+    CRM["Siebel (CRM)"]
+    BSCS["BSCS (Billing/Provisioning)"]
+    PCRF["UPCC / PCRF (Políticas)"]
+    MED["Mediación / EMM"]
+  end
+
+  ADMIN --> UI
+  UI --> WF
+  WF --> OSB
+  OSB --> CRM
+  OSB --> BSCS
+  OSB --> PCRF
+  OSB --> MED
+
+  style UI fill:#bbf,stroke:#333
+  style OSB fill:#ffd,stroke:#333
+  style CRM fill:#cfc,stroke:#333
+  style BSCS fill:#cfc,stroke:#333
+  style PCRF fill:#cfc,stroke:#333
+  style MED fill:#cfc,stroke:#333
